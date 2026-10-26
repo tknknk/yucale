@@ -220,6 +220,9 @@ install_files() {
 
         cp "$staged" "$live"
         changed=1
+        if [[ "$f" == "nginx.prod.conf.template" ]]; then
+            NGINX_TEMPLATE_CHANGED=true
+        fi
     done
 
     # nginx.prod.conf was renamed to nginx.prod.conf.template. Leaving the old
@@ -249,6 +252,16 @@ restart_stack() {
 
     log_step "Starting containers..."
     "${COMPOSE[@]}" up -d
+
+    # nginx renders the template only when its container starts, and `up -d`
+    # does not recreate a container just because a bind-mounted file changed.
+    # On 2026-10-27 the template was updated, nginx stayed "Running" on the old
+    # rendering, and verify_nginx still passed because the old one also had the
+    # origin_verified map. Recreate it explicitly.
+    if [[ "${NGINX_TEMPLATE_CHANGED}" == "true" ]]; then
+        log_info "nginx.prod.conf.template changed — recreating nginx to re-render it"
+        "${COMPOSE[@]}" up -d --force-recreate --no-deps nginx
+    fi
     log_success "Containers started"
 }
 
@@ -297,6 +310,7 @@ show_status() {
 # Parse arguments
 DO_PULL=true
 DO_RESTART=true
+NGINX_TEMPLATE_CHANGED=false
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -354,6 +368,9 @@ install_files
 
 if [[ "${DO_RESTART}" != "true" ]]; then
     log_warning "Skipping restart (--no-restart). Apply with: cd ${APP_DIR} && ${COMPOSE[*]} up -d"
+    if [[ "${NGINX_TEMPLATE_CHANGED}" == "true" ]]; then
+        log_warning "  then, since the nginx template changed: ${COMPOSE[*]} up -d --force-recreate --no-deps nginx"
+    fi
     exit 0
 fi
 

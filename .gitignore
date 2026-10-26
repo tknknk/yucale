@@ -24,3 +24,6 @@ Thumbs.db
 
 # Local dev
 .dev/
+
+# DB dumps (本番のユーザー情報を含む。aws/README.md の「Backing up the database」参照)
+*.dump

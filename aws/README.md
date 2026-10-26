@@ -294,6 +294,54 @@ sudo docker-compose up -d
 > `docker-compose.prod.yml` を **`/opt/yucale/docker-compose.yml` という名前で**
 > 配置するため、EC2 上にその名前のファイルは存在しません。
 
+### Backing up the database
+
+大きめのデプロイ（フレームワークのメジャー更新など）の前には DB をダンプして手元に退避する。
+Postgres のデータはルートボリューム上の Docker ボリュームにあり、そのボリュームは
+`delete_on_termination = true` なので、EC2 上に置いただけではバックアップにならない。
+また `ddl-auto: update` のため新しいバックエンドの初回起動でスキーマが変わることがあり、
+イメージを戻しても DB は戻らない。
+
+DB コンテナはホストにポートを公開していないので、SSM のポートフォワードでコンテナ IP に
+直接つなぎ、手元で `pg_dump` する（SSH キー・SG の変更は不要）。
+
+```bash
+# 1. DB コンテナの IP を確認（コンテナ再作成で変わるので毎回）
+aws ssm start-session --target $INSTANCE_ID --region ap-northeast-1
+sudo docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' yucale_db
+exit
+
+# 2. ポートフォワード（このターミナルは開いたまま）
+aws ssm start-session --target $INSTANCE_ID --region ap-northeast-1 \
+  --document-name AWS-StartPortForwardingSessionToRemoteHost \
+  --parameters "host=<1のIP>,portNumber=5432,localPortNumber=15432"
+
+# 3. 別ターミナルで、本番と同じ postgres:15-alpine の pg_dump を使ってダンプ
+#    パスワードは EC2 の /opt/yucale/.env の DB_PASSWORD
+ts=$(date +%Y%m%d-%H%M%S)
+MSYS_NO_PATHCONV=1 docker run --rm -it -v "$(pwd -W):/out" postgres:15-alpine \
+  pg_dump -h host.docker.internal -p 15432 -U postgres -d yucale -Fc -f "/out/yucale-$ts.dump"
+
+# 4. 中身を確認（users, schedules, spring_session などが並べば OK）
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/out" postgres:15-alpine \
+  pg_restore --list "/out/yucale-$ts.dump" | head -20
+```
+
+> 3・4 は Windows の Git Bash 向け。Git Bash は `/out/...` のような引数を
+> `C:/Program Files/Git/out/...` に書き換えるため、`MSYS_NO_PATHCONV=1` で止め、
+> マウント元は `$(pwd -W)` で Windows 形式にして渡す。Mac/Linux なら両方不要
+> （`-v "$PWD:/out"`）。`the input device is not a TTY` が出たら `docker run` の前に
+> `winpty` を付ける。ダンプは `.gitignore` 済み（`*.dump`）。
+
+復元（EC2 上で。ダンプは SSM ポートフォワード中に手元から `pg_restore -h host.docker.internal -p 15432 ...` で流してもよい）:
+
+```bash
+cd /opt/yucale
+sudo docker-compose stop backend
+sudo docker exec -i yucale_db pg_restore -U postgres -d yucale --clean --if-exists < yucale-XXXX.dump
+sudo docker-compose start backend
+```
+
 ### Refreshing on-instance config
 
 イメージではなく `docker-compose.prod.yml` や `nginx.prod.conf.template` を変更した場合は、
