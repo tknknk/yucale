@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-共有カレンダーWebアプリケーション。Next.js 16フロントエンドとSpring Boot 4.1バックエンドで構成。ICS形式でのカレンダー配信をサポート。
+共有カレンダーWebアプリケーション。Next.js 16フロントエンドとSpring Boot 4.2バックエンドで構成。ICS形式でのカレンダー配信をサポート。
 
 ## Development Commands
 
@@ -15,7 +15,7 @@ docker-compose up -d --build       # バックグラウンド起動
 docker-compose down -v             # 停止+データ削除
 ```
 
-### バックエンド (Java 21 / Spring Boot 4.1)
+### バックエンド (Java 21 / Spring Boot 4.2)
 ```bash
 cd backend
 ./mvnw spring-boot:run             # 開発サーバー起動
