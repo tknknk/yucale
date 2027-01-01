@@ -50,6 +50,7 @@ docker-compose -f docker-compose.test.yml run --rm frontend-test
 - ログインリクエストは`application/x-www-form-urlencoded`形式
 - `CustomUserDetailsService`はメールアドレスでログイン（`findByEmail`のみ。ユーザー名ではログイン不可）
 - CSRF保護: 一部エンドポイント除外（`/api/auth/**`, `/calendar.ics`, `/api/surveys/*/responses`）
+- パスワードリセット: `/api/auth/password-reset/request`（メール送信）と`/confirm`（変更）。トークンは30分・1回限りで、DBにはSHA-256ハッシュのみ保存。登録の有無を推測されないよう、`request`はユーザー検索ごと非同期で常に同じ応答を返す。開発環境のメールはMailpit（http://localhost:8025）に届く
 - レート制限: ログイン試行5回失敗で15分間ロック（`RateLimitFilter`）
 
 ### ロールベースアクセス制御
@@ -64,10 +65,10 @@ NO_ROLE → VIEWER → EDITOR → ADMIN
 ```
 backend/src/main/java/io/github/tknknk/yucale/
 ├── config/         # SecurityConfig, WebConfig, RateLimitFilter, GlobalExceptionHandler
-├── controller/     # REST API (Auth, Schedule, Admin, Ics, Health, Notice, Survey)
+├── controller/     # REST API (Auth, PasswordReset, Schedule, Admin, Ics, Health, Notice, Survey)
 ├── service/        # ビジネスロジック
 ├── repository/     # Spring Data JPA
-├── entity/         # User, Schedule, AuthRequest, Notice, Survey (Serializable必須)
+├── entity/         # User, Schedule, AuthRequest, PasswordResetToken, Notice, Survey (Serializable必須)
 ├── dto/            # リクエスト/レスポンス
 ├── enums/          # Role, RequestStatus
 ├── exception/      # ConflictException, ResourceNotFoundException
@@ -101,6 +102,13 @@ frontend/src/
 | `DISCORD_NOTIFY_REQUEST` | ロール変更リクエスト時のDiscord通知ON/OFF（デフォルト: true） |
 | `DISCORD_NOTIFY_APPROVAL` | リクエスト承認時のDiscord通知ON/OFF（デフォルト: true） |
 | `DISCORD_NOTIFY_REJECTION` | リクエスト却下時のDiscord通知ON/OFF（デフォルト: true） |
+| `MAIL_HOST` | SMTPサーバー。空ならメールを送らない。compose の既定は開発が`mailpit`、本番が`smtp.gmail.com`（デフォルト: 空） |
+| `MAIL_PORT` | SMTPポート（デフォルト: 587） |
+| `MAIL_USERNAME` | SMTPユーザー名（Gmailならアドレス）（デフォルト: 空） |
+| `MAIL_PASSWORD` | SMTPパスワード。Gmailでは通常のパスワードではなく「アプリパスワード」（空白なし）（デフォルト: 空） |
+| `MAIL_FROM` | 差出人アドレス。空なら`MAIL_USERNAME`（デフォルト: 空） |
+| `MAIL_SMTP_AUTH` | SMTP認証を行うか。無効にするのはMailpit利用時のみ（デフォルト: true） |
+| `MAIL_SMTP_STARTTLS` | TLSを必須にするか。無効にするのはMailpit利用時のみ（デフォルト: true） |
 | `DEFAULT_BELONGING_LIST` | 出欠調査の所属リスト（デフォルト: S,A,T,B） |
 | `DEFAULT_RESPONSE_OPTIONS` | 出欠調査の回答選択肢（デフォルト: 出席,欠席,未定） |
 | `DEFAULT_ATTENDING_OPTIONS` | 出席扱いとする回答選択肢（デフォルト: 出席） |
@@ -112,7 +120,7 @@ frontend/src/
 | `APP_TRUSTED_PROXY_COUNT` | 前段の信頼するリバースプロキシ段数（デフォルト: 0）。レート制限のクライアントIP判定に使用。`X-Forwarded-For`詐称を防ぐため、本番（CloudFront+nginx）では`2`を指定 |
 | `APP_CORS_ALLOWED_ORIGINS` | CORS許可オリジン（カンマ区切り、デフォルト: `http://localhost:3000`）。本番ではCloudFront URLを指定。未設定だとAPIのPOSTが403になる |
 | `ORIGIN_VERIFY_SECRET` | CloudFrontがオリジンへ付与する共有シークレット（nginxが`X-Origin-Verify`を検証し不一致なら403）。SGはCloudFrontのマネージドプレフィックスリスト＝全AWSアカウントのCloudFrontを許可するため、未設定だと第三者が自前のディストリビューションでオリジンへ直接到達できる。生成: `openssl rand -hex 32`。空/未設定なら検証は無効（CloudFront側もヘッダーを送らない）＝設定漏れで全断しない。Terraform利用時は`terraform.tfvars`の`origin_verify_secret`に設定すれば`user_data.sh`が`.env`へ書き込む。**適用順序に注意**（`aws/README.md`の「Origin verification」参照） |
-| `FRONTEND_URL` | サイトの公開URL（デフォルト: `http://localhost:3000`）。ICS内の予定リンクとDiscord通知のリンクに使用。本番ではCloudFront URLを指定。未設定だとこれらのURLがlocalhostになる |
+| `FRONTEND_URL` | サイトの公開URL（デフォルト: `http://localhost:3000`）。ICS内の予定リンク、Discord通知、パスワードリセットメールのリンクに使用。本番ではCloudFront URLを指定。未設定だとこれらのURLがlocalhostになる |
 
 ### フロントエンド
 | 変数 | 説明 |

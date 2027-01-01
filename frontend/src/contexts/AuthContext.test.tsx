@@ -143,6 +143,20 @@ describe('AuthContext', () => {
       expect(mockPush).not.toHaveBeenCalled();
     });
 
+    it.each(['/forgot-password', '/reset-password'])(
+      'should not redirect a visitor on %s',
+      async (path) => {
+        mockPathname = path;
+        mockAuthApi.getCurrentUser.mockRejectedValue(new Error('Not authenticated'));
+        render(<AuthProvider><TestComponent /></AuthProvider>);
+
+        await waitFor(() => {
+          expect(screen.getByTestId('isValidating')).toHaveTextContent('false');
+        });
+        expect(mockPush).not.toHaveBeenCalled();
+      }
+    );
+
     it('should redirect to login without the expired notice when never logged in', async () => {
       mockPathname = '/admin';
       mockAuthApi.getCurrentUser.mockRejectedValue(new Error('Unauthorized'));

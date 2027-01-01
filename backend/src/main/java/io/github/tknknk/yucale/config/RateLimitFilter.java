@@ -118,6 +118,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return "login";
         } else if (path.contains("/auth/register")) {
             return "register";
+        } else if (path.contains("/auth/password-reset/request")) {
+            return "password-reset-request";
+        } else if (path.contains("/auth/password-reset/confirm")) {
+            return "password-reset-confirm";
         } else if (path.startsWith("/api/")) {
             return "api";
         }
@@ -134,6 +138,18 @@ public class RateLimitFilter extends OncePerRequestFilter {
             // Register: 3 requests per hour
             return Bucket.builder()
                     .addLimit(Bandwidth.classic(3, Refill.intervally(3, Duration.ofHours(1))))
+                    .build();
+        } else if (path.contains("/auth/password-reset/request")) {
+            // Reset mail: 5 requests per hour. Several members may share one
+            // address (same Wi-Fi), so the tighter per-account limit lives in
+            // PasswordResetService.
+            return Bucket.builder()
+                    .addLimit(Bandwidth.classic(5, Refill.intervally(5, Duration.ofHours(1))))
+                    .build();
+        } else if (path.contains("/auth/password-reset/confirm")) {
+            // Setting the new password: 10 requests per hour
+            return Bucket.builder()
+                    .addLimit(Bandwidth.classic(10, Refill.intervally(10, Duration.ofHours(1))))
                     .build();
         }
         // General API: 1000 requests per hour

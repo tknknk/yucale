@@ -103,6 +103,19 @@ variable "discord_webhook_debug_url" {
   sensitive   = true
 }
 
+variable "mail_username" {
+  description = "SMTP username for password reset mails (the Gmail address). Leave empty to disable mail."
+  type        = string
+  default     = ""
+}
+
+variable "mail_password" {
+  description = "SMTP password for mail_username. For Gmail this is an app password (16 characters, no spaces), not the account password."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "cors_allowed_origins" {
   description = "Backend CORS allowed origins (the public CloudFront URL, e.g. https://xxxxx.cloudfront.net). Leave empty on the very first apply (the CloudFront domain is not known yet), then set it and apply again so instance recreations bootstrap with the correct origin."
   type        = string

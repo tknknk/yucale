@@ -28,6 +28,25 @@ spring:
         # H2 — Hibernate then emitted PostgreSQL-only DDL that H2 rejected.
         format_sql: true
 
+  mail:
+    # MAIL_HOST が空ならメールは送らない（MailService が警告ログを出すだけ）。
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      # 認証とTLSは既定で必須。無効にするのはローカルの Mailpit に送るときだけ。
+      # starttls.required が無いと、TLS非対応の相手には平文で認証情報を送ってしまう。
+      "[mail.smtp.auth]": ${MAIL_SMTP_AUTH:true}
+      "[mail.smtp.starttls.enable]": ${MAIL_SMTP_STARTTLS:true}
+      "[mail.smtp.starttls.required]": ${MAIL_SMTP_STARTTLS:true}
+      # JavaMail の既定は無期限待ち。SMTPサーバーが応答しないと送信スレッドが
+      # 塞がったままになるので、必ず上限を付ける（ミリ秒）。
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 10000
+      "[mail.smtp.writetimeout]": 10000
+
   session:
     # store-type は Boot 4 で廃止された。クラスパスに
     # spring-boot-starter-session-jdbc しか無いので JDBC ストアが自動選択される
@@ -88,6 +107,9 @@ app:
     email: ${ADMIN_EMAIL:}
   frontend:
     url: ${FRONTEND_URL:http://localhost:3000}
+  mail:
+    # 差出人アドレス。空なら MAIL_USERNAME を使う。
+    from: ${MAIL_FROM:}
   cookie:
     # Secure flag for session + CSRF cookies. false for local HTTP, true in prod.
     secure: ${APP_COOKIE_SECURE:false}

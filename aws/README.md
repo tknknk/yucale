@@ -210,6 +210,35 @@ it does not take the site down.
 > will not issue a certificate for an `*.compute.amazonaws.com` hostname, so there is no
 > valid cert to put on the origin as things stand.
 
+## Outgoing mail (password reset)
+
+パスワードリセットのメールは SMTP（既定は Gmail の `smtp.gmail.com:587`）で送ります。
+Google アカウントの2段階認証を有効にして「アプリパスワード」を発行し、EC2 の
+`/opt/yucale/.env` に設定してください。
+
+```bash
+MAIL_USERNAME=your-account@gmail.com
+MAIL_PASSWORD=<アプリパスワード16文字・空白なし>
+```
+
+稼働中のインスタンスでは、`docker-compose.yml` も新しい版に更新してから
+（「Refreshing on-instance config」参照）`sudo docker-compose up -d` を実行します。
+`FRONTEND_URL` が CloudFront の URL になっていないと、メール内のリンクが
+`localhost` を指すので注意してください。
+
+`terraform.tfvars` の `mail_username` / `mail_password` は、インスタンスを作り直した
+ときに `.env` へ書き込むためのものです。**この変更で user_data が変わるため、次の
+`terraform apply` ではインスタンスの停止・起動が発生します**（データは消えません）。
+
+届かないときは `sudo docker-compose logs backend | grep -i mail` を確認します。
+
+| ログ | 原因 |
+|---|---|
+| `Mail is not configured` | `MAIL_USERNAME` が未設定、または compose が古い |
+| `Failed to send mail` + `AuthenticationFailed` | アプリパスワードの誤り・失効（Google のパスワードを変えると失効する） |
+| `Password reset mail suppressed` | 同じ宛先への上限（1時間に3通）に達した |
+| `requested for an unregistered address` | 未登録のアドレス（大文字・小文字も区別する） |
+
 ## Accessing the Application
 
 After deployment, Terraform outputs will show:

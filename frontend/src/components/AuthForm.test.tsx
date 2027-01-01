@@ -55,6 +55,12 @@ describe('AuthForm', () => {
       expect(screen.getByRole('link', { name: /新規登録/ })).toHaveAttribute('href', '/register');
     });
 
+    it('should render password reset link', () => {
+      render(<AuthForm mode="login" onSubmit={mockOnSubmit} />);
+
+      expect(screen.getByRole('link', { name: 'パスワードをお忘れの方' })).toHaveAttribute('href', '/forgot-password');
+    });
+
     describe('validation', () => {
       it('should show error when email is empty', async () => {
         render(<AuthForm mode="login" onSubmit={mockOnSubmit} />);

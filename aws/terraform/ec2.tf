@@ -145,6 +145,8 @@ resource "aws_instance" "main" {
     admin_email               = var.admin_email
     discord_webhook_url       = var.discord_webhook_url
     discord_webhook_debug_url = var.discord_webhook_debug_url
+    mail_username             = var.mail_username
+    mail_password             = var.mail_password
     app_port                  = var.app_port
     cors_allowed_origins      = var.cors_allowed_origins
     github_repo               = var.github_repo

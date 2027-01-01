@@ -62,6 +62,7 @@ docker-compose up -d --build
 | フロントエンド | http://localhost:3000 |
 | バックエンドAPI | http://localhost:8080/api |
 | ICSファイル | http://localhost:8080/calendar.ics |
+| Mailpit（送信メールの確認） | http://localhost:8025 |
 
 ### 停止
 
@@ -86,6 +87,8 @@ docker-compose down -v
 | POST | `/api/auth/refresh` | セッション更新 | 必要 |
 | GET | `/api/auth/csrf` | CSRFトークン取得 | 不要 |
 | PUT | `/api/auth/username` | ユーザー名更新 | 必要 |
+| POST | `/api/auth/password-reset/request` | 再設定メールの送信（登録の有無によらず同じ応答） | 不要 |
+| POST | `/api/auth/password-reset/confirm` | トークンで新しいパスワードを設定 | 不要 |
 
 ### スケジュール
 
@@ -248,7 +251,14 @@ docker-compose -f docker-compose.prod.yml up -d
 | `DISCORD_WEBHOOK_URL` | Discord Webhook URL | - |
 | `ADMIN_EMAIL` | 管理者メールアドレス | - |
 | `APP_CORS_ALLOWED_ORIGINS` | CORS許可オリジン（カンマ区切り）。本番はCloudFront URL。未設定だとAPIのPOSTが403 | http://localhost:3000 |
-| `FRONTEND_URL` | サイトの公開URL。ICS内リンク・Discord通知リンクに使用。本番はCloudFront URL | http://localhost:3000 |
+| `FRONTEND_URL` | サイトの公開URL。ICS内リンク・Discord通知・パスワードリセットメールのリンクに使用。本番はCloudFront URL | http://localhost:3000 |
+| `MAIL_HOST` | SMTPサーバー。空ならメールを送らない。compose の既定は開発が`mailpit`、本番が`smtp.gmail.com` | （空） |
+| `MAIL_PORT` | SMTPポート | 587 |
+| `MAIL_USERNAME` | SMTPユーザー名（Gmailならアドレス） | （空） |
+| `MAIL_PASSWORD` | SMTPパスワード。Gmailでは通常のパスワードではなく「アプリパスワード」（空白なし） | （空） |
+| `MAIL_FROM` | 差出人アドレス。空なら`MAIL_USERNAME` | （空） |
+| `MAIL_SMTP_AUTH` | SMTP認証を行うか。無効にするのはMailpit利用時のみ | true |
+| `MAIL_SMTP_STARTTLS` | TLSを必須にするか。無効にするのはMailpit利用時のみ | true |
 | `DEFAULT_BELONGING_LIST` | 出欠調査の所属リスト | S,A,T,B |
 | `DEFAULT_RESPONSE_OPTIONS` | 出欠調査の回答選択肢 | 出席,欠席,未定 |
 | `DEFAULT_ATTENDING_OPTIONS` | 出席扱いとする回答選択肢 | 出席 |

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.test.context.ActiveProfiles;
 
 import io.github.tknknk.yucale.config.RateLimitFilter;
@@ -36,6 +37,9 @@ class ApplicationContextTest {
     @Autowired
     private RateLimitFilter rateLimitFilter;
 
+    @Autowired
+    private JavaMailSenderImpl mailSender;
+
     @Test
     @DisplayName("コンテキストが起動し、全Beanが生成される")
     void contextLoads() {
@@ -48,5 +52,18 @@ class ApplicationContextTest {
         // Pinned explicitly because this bean has two constructors: the wiring is
         // only unambiguous while the injectable one carries @Autowired.
         assertThat(rateLimitFilter).isNotNull();
+    }
+
+    @Test
+    @DisplayName("SMTPは既定で認証・TLSが必須で、タイムアウトが設定されている")
+    void mailSender_isSecureByDefault() {
+        // application.yml のキーを書き間違えても起動は成功し、認証情報を平文で送る
+        // 構成になりうるため、JavaMail に渡る値を直接確認する。
+        assertThat(mailSender.getPort()).isEqualTo(587);
+        assertThat(mailSender.getJavaMailProperties())
+                .containsEntry("mail.smtp.auth", "true")
+                .containsEntry("mail.smtp.starttls.enable", "true")
+                .containsEntry("mail.smtp.starttls.required", "true")
+                .containsKeys("mail.smtp.connectiontimeout", "mail.smtp.timeout", "mail.smtp.writetimeout");
     }
 }

@@ -94,6 +94,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/health/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/password-reset/request").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/password-reset/confirm").permitAll()
                 .requestMatchers(HttpMethod.GET, "/calendar.ics").permitAll()
                 // Allow HEAD too: calendar clients and CloudFront issue HEAD
                 // requests against the feed (a GET-only matcher would 401 them).

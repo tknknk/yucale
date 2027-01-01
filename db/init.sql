@@ -51,6 +51,18 @@ CREATE INDEX idx_auth_requests_status ON auth_requests(status);
 CREATE TRIGGER auth_requests_updated_at BEFORE UPDATE ON auth_requests
   FOR EACH ROW EXECUTE FUNCTION update_updated_at();
 
+-- Password reset tokens table (only the SHA-256 hash of the token is stored)
+CREATE TABLE password_reset_tokens (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_hash VARCHAR(64) UNIQUE NOT NULL,
+  created_at TIMESTAMP NOT NULL,
+  expires_at TIMESTAMP NOT NULL,
+  used_at TIMESTAMP
+);
+
+CREATE INDEX idx_password_reset_tokens_user_id ON password_reset_tokens(user_id);
+
 -- Schedules table (rrule column removed)
 CREATE TABLE schedules (
   id SERIAL PRIMARY KEY,

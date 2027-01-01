@@ -246,7 +246,15 @@ export default function AuthForm({ mode, onSubmit, isLoading = false, defaultUse
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-800">
+        {isLogin && (
+          <p className="mt-6 text-center text-sm">
+            <Link href="/forgot-password" className="text-primary-600 hover:text-primary-800 font-medium">
+              パスワードをお忘れの方
+            </Link>
+          </p>
+        )}
+
+        <p className={`${isLogin ? 'mt-3' : 'mt-6'} text-center text-sm text-gray-800`}>
           {isLogin ? (
             <>
               アカウントをお持ちでない方は{' '}

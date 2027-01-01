@@ -43,10 +43,27 @@ services:
       DEFAULT_ATTENDING_OPTIONS: ${DEFAULT_ATTENDING_OPTIONS:-出席}
       DEFAULT_CHECKBOX_LABEL: ${DEFAULT_CHECKBOX_LABEL:-}
       ATTENDEE_SUFFIXES: "${ATTENDEE_SUFFIXES:-遅刻:遅,早退:早}"
+      # 既定では下の mailpit に送る（外部には届かない）。受信したメールは
+      # http://localhost:8025 で確認できる。
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-noreply@yucale.local}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_SMTP_STARTTLS: ${MAIL_SMTP_STARTTLS:-false}
       TZ: ${TZ:-Asia/Tokyo}
     depends_on:
       db:
         condition: service_healthy
+
+  # 開発用のダミーSMTPサーバー。受け取ったメールを外部へ送らず、画面に表示する。
+  # 中には有効なリセットリンクが入るので、自分のPCからのみ開けるようにしている。
+  mailpit:
+    image: axllent/mailpit:v1.35
+    container_name: yucale_mailpit
+    ports:
+      - "127.0.0.1:8025:8025"
 
   frontend:
     build:

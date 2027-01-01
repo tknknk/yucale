@@ -74,9 +74,17 @@ services:
       # origin in production, e.g. https://xxxxx.cloudfront.net
       APP_CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
       # Public site URL used for links in Discord notifications (e.g. the
-      # "Review" admin link). Set to the CloudFront URL in production; otherwise
-      # notifications point at http://localhost:3000.
+      # "Review" admin link) and password reset mails. Set to the CloudFront URL
+      # in production; otherwise those links point at http://localhost:3000.
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      # Outgoing mail (password reset). Only MAIL_USERNAME and MAIL_PASSWORD need
+      # setting for Gmail. Without them no mail is sent and a warning is logged.
+      # Port 587 on purpose: AWS blocks outbound 25 from EC2 by default.
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
       # Mark session + CSRF cookies Secure so browsers only send them over HTTPS.
       # The viewer reaches CloudFront over HTTPS, so this is safe in production.
       APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-true}

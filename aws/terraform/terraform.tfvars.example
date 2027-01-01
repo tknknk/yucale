@@ -62,6 +62,11 @@ discord_webhook_url = ""
 # check itself is alive. Empty = clean runs send nothing.
 discord_webhook_debug_url = ""
 
+# SMTP account for password reset mails (optional, empty = no mail is sent).
+# For Gmail, mail_password is an app password (16 characters, no spaces).
+mail_username = ""
+mail_password = ""
+
 # S3 bucket name for ICS files (optional - auto-generated if empty)
 # Must be globally unique if specified
 ics_bucket_name = ""

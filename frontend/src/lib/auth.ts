@@ -107,6 +107,23 @@ export const authApi = {
   },
 };
 
+// 登録の有無にかかわらず成功する（サーバーは同じ応答を返す）
+export const requestPasswordReset = async (email: string): Promise<void> => {
+  try {
+    await api.post<ApiResponse<null>>('/auth/password-reset/request', { email });
+  } catch (error) {
+    throw new Error(getApiErrorMessage(error, 'メールの送信を受け付けられませんでした'));
+  }
+};
+
+export const resetPassword = async (token: string, password: string): Promise<void> => {
+  try {
+    await api.post<ApiResponse<null>>('/auth/password-reset/confirm', { token, password });
+  } catch (error) {
+    throw new Error(getApiErrorMessage(error, 'パスワードの変更に失敗しました'));
+  }
+};
+
 export const updateUsername = async (username: string): Promise<User> => {
   try {
     const response = await api.put<ApiResponse<User>>('/auth/username', { username });

@@ -180,6 +180,38 @@ class RateLimitFilterTest {
     }
 
     @Nested
+    @DisplayName("パスワードリセットのレート制限")
+    class PasswordResetRateLimitTests {
+
+        private int statusAfter(String path, int requests) throws ServletException, IOException {
+            request.setMethod("POST");
+            request.setRequestURI(path);
+            request.setRemoteAddr("192.168.1.60");
+            MockHttpServletResponse last = null;
+            for (int i = 0; i < requests; i++) {
+                last = new MockHttpServletResponse();
+                rateLimitFilter.doFilterInternal(request, last, filterChain);
+            }
+            return last.getStatus();
+        }
+
+        @Test
+        @DisplayName("メール送信の申請は5回まで。上限後も再設定は別枠で使える")
+        void request_limitedTo5_separatelyFromConfirm() throws ServletException, IOException {
+            assertThat(statusAfter("/api/auth/password-reset/request", 5)).isEqualTo(HttpStatus.OK.value());
+            assertThat(statusAfter("/api/auth/password-reset/request", 1)).isEqualTo(HttpStatus.TOO_MANY_REQUESTS.value());
+            assertThat(statusAfter("/api/auth/password-reset/confirm", 1)).isEqualTo(HttpStatus.OK.value());
+        }
+
+        @Test
+        @DisplayName("再設定は10回まで")
+        void confirm_limitedTo10() throws ServletException, IOException {
+            assertThat(statusAfter("/api/auth/password-reset/confirm", 10)).isEqualTo(HttpStatus.OK.value());
+            assertThat(statusAfter("/api/auth/password-reset/confirm", 1)).isEqualTo(HttpStatus.TOO_MANY_REQUESTS.value());
+        }
+    }
+
+    @Nested
     @DisplayName("一般APIエンドポイントのレート制限")
     class GeneralApiRateLimitTests {
 
