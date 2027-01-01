@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 // Protected paths that require authentication
 const PROTECTED_PATHS = ['/admin', '/user'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Check if the path requires authentication

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-共有カレンダーWebアプリケーション。Next.js 15フロントエンドとSpring Boot 4.1バックエンドで構成。ICS形式でのカレンダー配信をサポート。
+共有カレンダーWebアプリケーション。Next.js 16フロントエンドとSpring Boot 4.1バックエンドで構成。ICS形式でのカレンダー配信をサポート。
 
 ## Development Commands
 
@@ -25,7 +25,7 @@ cd backend
 ./mvnw clean package -DskipTests   # ビルド
 ```
 
-### フロントエンド (Next.js 15 / TypeScript)
+### フロントエンド (Next.js 16 / TypeScript)
 ```bash
 cd frontend
 npm run dev                        # 開発サーバー (localhost:3000)

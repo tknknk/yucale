@@ -82,8 +82,14 @@ if (isProd) {
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: true,
-  // swcMinify は Next 15 で削除された（SWC minify が唯一の実装になり常時有効）。
-  // 15 では未知のキーとして警告が出るだけなので、ここから落とす。
+  // Next 16 の `next build` はテストファイルの型エラーでも失敗する (15 までは
+  // 対象外だった)。テスト側は @types/jest 未導入で、導入してもモックと現行の型の
+  // ずれが多数残るため、ビルドの型検査は本番コードだけを対象にする (2027-01-01)。
+  typescript: { tsconfigPath: 'tsconfig.build.json' },
+  // `next dev` が AGENTS.md を自動生成してワーキングツリーを汚すのを止める。
+  // エージェント向けの指示はリポジトリ直下の CLAUDE.md に集約している。
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       {
