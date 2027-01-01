@@ -112,8 +112,9 @@ export default function AboutPage() {
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-2">スケジュール管理</h3>
                 <p className="text-gray-800 text-sm leading-relaxed">
-                  予定の作成・編集・削除が可能です。終日イベントにも対応しており、
-                  場所や詳細情報も登録できます。直近の予定はトップページで確認できます。
+                  予定の作成・編集・削除が可能です。<br/>
+                  終日イベントにも対応しており、場所や詳細情報も登録できます。<br/>
+                  直近の予定はトップページで確認できます。
                 </p>
               </div>
             </div>
@@ -265,7 +266,8 @@ export default function AboutPage() {
         <h3 className="text-2xl font-bold text-gray-800 mb-4">カレンダーの購読方法</h3>
         <p className="text-gray-800 mb-6 text-sm leading-relaxed">
           トップページや「すべての予定」ページの「カレンダーを購読」ボタンから購読URLをコピーし、
-          お使いのカレンダーアプリに登録してください。各アプリでの手順は以下のとおりです。
+          お使いのカレンダーアプリに登録してください。<br/>
+          各アプリでの手順は以下のとおりです。
         </p>
 
         <div className="space-y-3">
@@ -278,7 +280,8 @@ export default function AboutPage() {
               <li>「カレンダーの URL」にコピーした購読URLを貼り付け（④）、「カレンダーを追加」をクリックします（③）。</li>
             </ol>
             <GuideNote>
-              登録はPCからのみ可能です。スマートフォンのGoogleカレンダーアプリからはURLでの追加に対応していません。
+              登録はPCからのみ可能です。<br/>
+              スマートフォンのGoogleカレンダーアプリからはURLでの追加に対応していません。
             </GuideNote>
             <Screenshot src="/images/subscribe/google_1.png" caption="①「他のカレンダー」の「＋」をクリック" />
             <Screenshot src="/images/subscribe/google_2.png" caption="②「URL で追加」を選択" />
@@ -310,7 +313,8 @@ export default function AboutPage() {
               <li>iOSのカレンダーで購読した予定がTimeTree上にも表示されます。</li>
             </ol>
             <GuideNote>
-              TimeTree単体では購読できません。iOSでのみ利用可能で、先にiOSのカレンダーで購読し、
+              TimeTree単体では購読できません。<br/>
+              iOSでのみ利用可能で、先にiOSのカレンダーで購読し、
               iOSのカレンダーと同期させることでTimeTree上で確認できます。
             </GuideNote>
             <Screenshot src="/images/subscribe/time_tree1.png" caption="①「その他」タブ →②「外部カレンダーの表示」" portrait />

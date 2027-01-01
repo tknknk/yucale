@@ -357,7 +357,10 @@ export default function SurveyForm({ onSubmit, onCancel, isLoading = false, init
             />
           )}
         />
-        <p className="mt-1 text-xs text-gray-800">選択した日の23:59が締切となります。設定しない場合は締切なしになります</p>
+        <p className="mt-1 text-xs text-gray-800">
+          選択した日の23:59が締切となります。<br/>
+          設定しない場合は締切なしになります
+        </p>
 
         {/* Soft Due Option (only shown when deadline is set) */}
         {watch('deadlineAt') && (

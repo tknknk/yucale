@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 function EyeIcon({ className }: { className?: string }) {
   return (
@@ -85,7 +86,7 @@ export default function AuthForm({ mode, onSubmit, isLoading = false, defaultUse
 
         {error && (
           <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm">
-            {error}
+            <SentenceBreaks text={error} />
           </div>
         )}
 

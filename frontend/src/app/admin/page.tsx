@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useAuthContext } from '@/contexts/AuthContext';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { updateUsername } from '@/lib/auth';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 const AuthRequestList = dynamic(
   () => import('@/components/AuthRequestList'),
@@ -92,7 +93,7 @@ export default function AdminPage() {
     return (
       <div className="text-center py-12">
         <h2 className="text-2xl font-bold text-gray-800 mb-4">アクセス拒否</h2>
-        <p className="max-w-md mx-auto text-left text-gray-800 break-phrase">このページを表示する権限がありません。</p>
+        <p className="max-w-md mx-auto text-left text-gray-800">このページを表示する権限がありません。</p>
       </div>
     );
   }
@@ -168,7 +169,7 @@ export default function AdminPage() {
 
               {updateError && (
                 <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-4 text-red-700 text-sm">
-                  {updateError}
+                  <SentenceBreaks text={updateError} />
                 </div>
               )}
 

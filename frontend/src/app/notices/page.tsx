@@ -10,6 +10,7 @@ import NoticeModal from '@/components/NoticeModal';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import PermissionRequiredCard from '@/components/PermissionRequiredCard';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 export default function NoticesPage() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuthContext();
@@ -197,7 +198,7 @@ export default function NoticesPage() {
         </div>
       ) : error ? (
         <div className="text-center py-12">
-          <p className="text-red-500 mb-4">{error.message || 'お知らせの取得に失敗しました'}</p>
+          <p className="text-red-500 mb-4"><SentenceBreaks text={error.message || 'お知らせの取得に失敗しました'} /></p>
           <button
             onClick={() => mutateNotices()}
             className="px-4 py-2 text-sm font-medium text-primary-600 bg-white border border-primary-600 rounded-md hover:bg-primary-50 transition-colors"

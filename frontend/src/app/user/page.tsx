@@ -7,6 +7,7 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import RoleRequestForm from '@/components/RoleRequestForm';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { updateUsername } from '@/lib/auth';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface UsernameFormData {
   username: string;
@@ -94,7 +95,7 @@ export default function UserPage() {
 
         {updateError && (
           <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-4 text-red-700 text-sm">
-            {updateError}
+            <SentenceBreaks text={updateError} />
           </div>
         )}
 

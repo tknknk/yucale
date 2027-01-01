@@ -6,6 +6,7 @@ import { schedulesApi } from '@/lib/schedules';
 import { surveysApi } from '@/lib/surveys';
 import { formatEventPeriod } from '@/lib/eventDateTime';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface ScheduleSelectorProps {
   selectedScheduleIds: number[];
@@ -105,7 +106,7 @@ export default function ScheduleSelector({
   }
 
   if (error) {
-    return <div className="text-red-500 text-sm">{error}</div>;
+    return <div className="text-red-500 text-sm"><SentenceBreaks text={error} /></div>;
   }
 
   if (schedules.length === 0) {

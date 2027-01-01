@@ -11,6 +11,7 @@ import { linkifyText } from '@/lib/linkify';
 import { formatEventPeriod, formatEventStart } from '@/lib/eventDateTime';
 import { parseISO, isPast } from 'date-fns';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 // ログインすれば解決するエラー（ユーザー名が登録済み／そのユーザー名で回答済み）は、
 // 赤いエラーではなくログインボタン付きの案内として出す
@@ -337,7 +338,7 @@ export default function SurveyResponseForm({
       {submitError && (
         needsLogin(submitError) ? (
           <div className="bg-amber-50 border border-amber-200 rounded-md p-4">
-            <p className="text-amber-700 mb-2">{submitError}</p>
+            <p className="text-amber-700 mb-2"><SentenceBreaks text={submitError} /></p>
             <Link
               href="/login"
               className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-white bg-amber-600 border border-transparent rounded-md shadow-sm hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500"
@@ -347,7 +348,7 @@ export default function SurveyResponseForm({
           </div>
         ) : (
           <div className="bg-red-50 border border-red-200 rounded-md p-4 text-red-700">
-            {submitError}
+            <SentenceBreaks text={submitError} />
           </div>
         )
       )}

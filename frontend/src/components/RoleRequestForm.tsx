@@ -6,6 +6,7 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import api from '@/lib/api';
 import { formatRoleName } from '@/lib/roleLabel';
 import { useAuthContext } from '@/contexts/AuthContext';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 type RequestableRole = 'VIEWER' | 'EDITOR' | 'ADMIN';
 
@@ -106,18 +107,21 @@ export default function RoleRequestForm({ onSuccess, onError }: RoleRequestFormP
     <div className="bg-white rounded-lg shadow-md p-6">
       <h2 className="text-xl font-semibold text-gray-800 mb-4">昇格をリクエスト</h2>
       <p className="text-gray-800 mb-6">
-        追加機能にアクセスするために権限の昇格をリクエストします。リクエストは管理者によって審査されます。
+        追加機能にアクセスするために権限の昇格をリクエストします。<br/>
+        リクエストは管理者によって審査されます。
       </p>
 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6 text-red-700 text-sm">
-          {error}
+          <SentenceBreaks text={error} />
         </div>
       )}
 
       {success && (
         <div className="bg-green-50 border border-green-200 rounded-md p-4 mb-6 text-green-700 text-sm">
-          リクエストが正常に送信されました。管理者の対応をお待ちください。<br/>新しい権限を反映するためには、管理人による承認後に再ログインが必要になります。
+          リクエストが正常に送信されました。<br/>
+          管理者の対応をお待ちください。<br/>
+          新しい権限を反映するためには、管理人による承認後に再ログインが必要になります。
         </div>
       )}
 

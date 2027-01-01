@@ -8,6 +8,7 @@ import NoticeCard from './NoticeCard';
 import NoticeModal from './NoticeModal';
 import ConfirmDialog from './ConfirmDialog';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface NoticeBoardProps {
   canEdit?: boolean;
@@ -133,7 +134,7 @@ export default function NoticeBoard({ canEdit = false, canView = false }: Notice
           <LoadingSpinner size="md" />
         </div>
       ) : error ? (
-        <div className="text-center py-8 text-red-500">{error.message || 'お知らせの取得に失敗しました'}</div>
+        <div className="text-center py-8 text-red-500"><SentenceBreaks text={error.message || 'お知らせの取得に失敗しました'} /></div>
       ) : notices.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 items-start">
           {notices.map((notice) => (

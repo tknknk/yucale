@@ -7,6 +7,7 @@ import { CreateSurveyRequest, Survey } from '@/types/survey';
 import { getSurvey, updateSurvey } from '@/lib/surveys';
 import SurveyForm from '@/components/SurveyForm';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 export default function EditSurveyPage() {
   const params = useParams();
@@ -86,7 +87,7 @@ export default function EditSurveyPage() {
     return (
       <div className="animate-fade-in">
         <div className="bg-red-50 border border-red-200 rounded-md p-4 text-red-700">
-          {error}
+          <SentenceBreaks text={error} />
         </div>
       </div>
     );
@@ -98,7 +99,7 @@ export default function EditSurveyPage() {
 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6 text-red-700">
-          {error}
+          <SentenceBreaks text={error} />
         </div>
       )}
 

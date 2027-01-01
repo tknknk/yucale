@@ -5,6 +5,7 @@ import { Role } from '@/types/user';
 import { isScheduleFinished } from '@/lib/schedules';
 import ScheduleCard from './ScheduleCard';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface ScheduleListProps {
   schedules: Schedule[];
@@ -71,7 +72,7 @@ export default function ScheduleList({
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
         <p className="font-medium">予定の読み込みに失敗しました</p>
-        <p className="text-sm mt-1">{error}</p>
+        <p className="text-sm mt-1"><SentenceBreaks text={error} /></p>
       </div>
     );
   }
@@ -119,7 +120,7 @@ export default function ScheduleList({
               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
             />
           </svg>
-          <p className="text-gray-800 mb-4">{emptyMessage}</p>
+          <p className="text-gray-800 mb-4"><SentenceBreaks text={emptyMessage} /></p>
           {showAddButton && canEdit && onAddSchedule && (
             <button
               onClick={onAddSchedule}

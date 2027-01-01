@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { AuthRequest, getPendingRequests, getAllRequests, approveRequest, rejectRequest } from '@/lib/admin';
 import AuthRequestCard from './AuthRequestCard';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface AuthRequestListProps {
   showAll?: boolean;
@@ -64,7 +65,7 @@ export default function AuthRequestList({ showAll = false }: AuthRequestListProp
   if (error) {
     return (
       <div className="text-center py-12">
-        <div className="text-red-600 mb-4">{error}</div>
+        <div className="text-red-600 mb-4"><SentenceBreaks text={error} /></div>
         <button onClick={fetchRequests} className="btn btn-primary">
           再試行
         </button>

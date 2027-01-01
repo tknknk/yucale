@@ -6,6 +6,7 @@ import Link from 'next/link';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { resetPassword } from '@/lib/auth';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface ResetPasswordFormData {
   password: string;
@@ -52,7 +53,7 @@ export default function ResetPasswordPage() {
   const renderContent = () => {
     if (isDone) {
       return (
-        <div role="status" className="text-sm text-gray-800 break-phrase">
+        <div role="status" className="text-sm text-gray-800">
           <p>
             パスワードを変更しました。<br />
             新しいパスワードでログインしてください。
@@ -72,7 +73,7 @@ export default function ResetPasswordPage() {
     }
     if (token === '') {
       return (
-        <div role="alert" className="text-sm text-gray-800 break-phrase">
+        <div role="alert" className="text-sm text-gray-800">
           <p>
             リンクが正しくありません。<br />
             メールのリンクをもう一度開いてください。
@@ -88,9 +89,9 @@ export default function ResetPasswordPage() {
         {error && (
           <div
             role="alert"
-            className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm break-phrase"
+            className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm"
           >
-            <p>{error}</p>
+            <p><SentenceBreaks text={error} /></p>
             <Link href="/forgot-password" className="underline font-medium">
               再設定メールを送り直す
             </Link>

@@ -38,7 +38,7 @@ function LoginContent() {
     <div>
       {isExpired && (
         <div className="max-w-md mx-auto mt-8 mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
-          <p className="text-yellow-800 text-sm break-phrase">
+          <p className="text-yellow-800 text-sm">
             セッションの有効期限が切れました。<br />
             再度ログインしてください。
           </p>

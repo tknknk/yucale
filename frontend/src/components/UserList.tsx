@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { getAllUsers, deleteUser, AdminUser } from '@/lib/admin';
 import { formatRoleName } from '@/lib/roleLabel';
 import LoadingSpinner from './LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 const roleColors: Record<string, string> = {
   NO_ROLE: 'bg-gray-100 text-gray-800',
@@ -68,7 +69,7 @@ export default function UserList() {
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-        <p className="text-red-600">{error}</p>
+        <p className="text-red-600"><SentenceBreaks text={error} /></p>
         <button
           onClick={fetchUsers}
           className="mt-2 text-sm text-red-600 hover:text-red-800 underline"

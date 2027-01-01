@@ -7,6 +7,7 @@ import { CreateSurveyRequest } from '@/types/survey';
 import { createSurvey } from '@/lib/surveys';
 import SurveyForm from '@/components/SurveyForm';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 export default function CreateSurveyPage() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function CreateSurveyPage() {
 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6 text-red-700">
-          {error}
+          <SentenceBreaks text={error} />
         </div>
       )}
 

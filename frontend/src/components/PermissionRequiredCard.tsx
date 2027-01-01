@@ -26,7 +26,7 @@ export default function PermissionRequiredCard({
           <h2 className="text-2xl font-bold text-gray-800 mb-3">
             {title}
           </h2>
-          <p className="text-gray-800 mb-6 text-left break-phrase">
+          <p className="text-gray-800 mb-6 text-left">
             {message}
           </p>
           {!isAuthenticated && (

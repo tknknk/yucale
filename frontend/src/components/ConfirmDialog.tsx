@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useCallback } from 'react';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -139,7 +140,7 @@ export default function ConfirmDialog({
                   {title}
                 </h3>
                 <div className="mt-2">
-                  <p className="text-left text-sm text-gray-800 break-phrase">{message}</p>
+                  <p className="text-left text-sm text-gray-800"><SentenceBreaks text={message} /></p>
                 </div>
               </div>
             </div>

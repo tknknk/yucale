@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import Link from 'next/link';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { requestPasswordReset } from '@/lib/auth';
+import SentenceBreaks from '@/components/SentenceBreaks';
 
 interface ForgotPasswordFormData {
   email: string;
@@ -35,7 +36,7 @@ export default function ForgotPasswordPage() {
         <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">パスワードの再設定</h1>
 
         {sentTo ? (
-          <div role="status" className="space-y-3 text-sm text-gray-800 break-phrase">
+          <div role="status" className="space-y-3 text-sm text-gray-800">
             {/* 登録の有無を推測されないよう、未登録のアドレスでも同じ表示にする */}
             <p className="break-words">
               <span className="font-medium">{sentTo}</span> にメールを送信しました。
@@ -48,7 +49,7 @@ export default function ForgotPasswordPage() {
           </div>
         ) : (
           <>
-            <p className="text-sm text-gray-800 mb-4 break-phrase">
+            <p className="text-sm text-gray-800 mb-4">
               登録したメールアドレスを入力してください。<br />
               再設定用のリンクをお送りします。
             </p>
@@ -58,7 +59,7 @@ export default function ForgotPasswordPage() {
                 role="alert"
                 className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm"
               >
-                {error}
+                <SentenceBreaks text={error} />
               </div>
             )}
 
