@@ -60,16 +60,16 @@ class ErrorBoundary extends Component<Props, State> {
             <p className="text-gray-800 mb-6 text-left break-phrase">
               予期しないエラーが発生しました。ページを再読み込みするか、再試行ボタンをクリックしてください。
             </p>
-            <div className="flex justify-center gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <button
                 onClick={this.handleRetry}
-                className="px-6 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
+                className="whitespace-nowrap px-6 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
               >
                 再試行
               </button>
               <button
                 onClick={() => window.location.reload()}
-                className="px-6 py-2 bg-white text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+                className="whitespace-nowrap px-6 py-2 bg-white text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
               >
                 ページを再読み込み
               </button>
