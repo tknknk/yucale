@@ -22,7 +22,7 @@ export default function PermissionRequiredCard({
   return (
     <div className="animate-fade-in">
       <section className="mb-8">
-        <div className="bg-white border border-primary-100/50 rounded-2xl p-6 sm:p-8 text-center shadow-soft">
+        <div className="max-w-md mx-auto bg-white border border-primary-100/50 rounded-2xl p-6 sm:p-8 text-center shadow-soft">
           <h2 className="text-2xl font-bold text-gray-800 mb-3">
             {title}
           </h2>
