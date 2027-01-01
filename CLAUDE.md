@@ -102,6 +102,7 @@ frontend/src/
 | `DISCORD_NOTIFY_REQUEST` | ロール変更リクエスト時のDiscord通知ON/OFF（デフォルト: true） |
 | `DISCORD_NOTIFY_APPROVAL` | リクエスト承認時のDiscord通知ON/OFF（デフォルト: true） |
 | `DISCORD_NOTIFY_REJECTION` | リクエスト却下時のDiscord通知ON/OFF（デフォルト: true） |
+| `DISCORD_NOTIFY_PASSWORD_RESET` | パスワード再設定の申請時のDiscord通知ON/OFF（デフォルト: true）。未登録アドレスや送信上限超過では通知しない |
 | `MAIL_HOST` | SMTPサーバー。空ならメールを送らない。compose の既定は開発が`mailpit`、本番が`smtp.gmail.com`（デフォルト: 空） |
 | `MAIL_PORT` | SMTPポート（デフォルト: 587） |
 | `MAIL_USERNAME` | SMTPユーザー名（Gmailならアドレス）（デフォルト: 空） |

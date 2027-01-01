@@ -28,6 +28,9 @@ public class DiscordNotificationService {
     @Value("${discord.notify.rejection:true}")
     private boolean notifyRejection;
 
+    @Value("${discord.notify.password-reset:true}")
+    private boolean notifyPasswordReset;
+
     @Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
@@ -105,6 +108,32 @@ public class DiscordNotificationService {
                 username,
                 role,
                 reason != null ? reason : "(No reason provided)"
+        );
+
+        sendMessage(content);
+    }
+
+    /**
+     * 管理者は「メールが届かない」という問い合わせの窓口になるため、送信の成否も伝える。
+     * メールアドレスとリセットリンクは含めない。
+     */
+    @Async
+    public void sendPasswordResetNotification(String username, boolean mailSent) {
+        if (!notifyPasswordReset) {
+            log.debug("Discord password reset notification disabled, skipping");
+            return;
+        }
+        if (!isWebhookConfigured()) {
+            log.debug("Discord webhook not configured, skipping notification");
+            return;
+        }
+
+        String content = String.format(
+                "**Password Reset Request**\n" +
+                "User: `%s`\n" +
+                "Mail: %s",
+                username,
+                mailSent ? "Sent" : "Failed to send (see backend log)"
         );
 
         sendMessage(content);

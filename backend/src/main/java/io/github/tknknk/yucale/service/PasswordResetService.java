@@ -42,6 +42,7 @@ public class PasswordResetService {
     private final PasswordEncoder passwordEncoder;
     private final SessionService sessionService;
     private final MailService mailService;
+    private final DiscordNotificationService discordNotificationService;
     private final TransactionTemplate transactionTemplate;
     private final String frontendUrl;
     private final SecureRandom secureRandom = new SecureRandom();
@@ -51,6 +52,7 @@ public class PasswordResetService {
                                 PasswordEncoder passwordEncoder,
                                 SessionService sessionService,
                                 MailService mailService,
+                                DiscordNotificationService discordNotificationService,
                                 TransactionTemplate transactionTemplate,
                                 @Value("${app.frontend.url:http://localhost:3000}") String frontendUrl) {
         this.userRepository = userRepository;
@@ -58,6 +60,7 @@ public class PasswordResetService {
         this.passwordEncoder = passwordEncoder;
         this.sessionService = sessionService;
         this.mailService = mailService;
+        this.discordNotificationService = discordNotificationService;
         this.transactionTemplate = transactionTemplate;
         this.frontendUrl = frontendUrl;
     }
@@ -80,10 +83,12 @@ public class PasswordResetService {
             return;
         }
         User user = issued.get().user();
-        if (mailService.send(user.getEmail(), "【ゆカレ】パスワードの再設定",
-                buildMailText(user.getUsername(), issued.get().rawToken()))) {
+        boolean mailSent = mailService.send(user.getEmail(), "【ゆカレ】パスワードの再設定",
+                buildMailText(user.getUsername(), issued.get().rawToken()));
+        if (mailSent) {
             log.info("Password reset mail sent | userId={}", user.getId());
         }
+        discordNotificationService.sendPasswordResetNotification(user.getUsername(), mailSent);
     }
 
     private Optional<IssuedToken> issueToken(String email) {

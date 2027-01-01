@@ -4,6 +4,7 @@ import io.github.tknknk.yucale.entity.PasswordResetToken;
 import io.github.tknknk.yucale.entity.User;
 import io.github.tknknk.yucale.repository.PasswordResetTokenRepository;
 import io.github.tknknk.yucale.repository.UserRepository;
+import io.github.tknknk.yucale.service.DiscordNotificationService;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.http.Cookie;
@@ -16,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.mail.MailSendException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
@@ -71,6 +73,8 @@ class PasswordResetIntegrationTest {
 
     @MockitoBean
     private JavaMailSender mailSender;
+    @MockitoBean
+    private DiscordNotificationService discordNotificationService;
 
     private String clientIp;
 
@@ -198,6 +202,19 @@ class PasswordResetIntegrationTest {
         assertThat(unknown).isEqualTo(known);
         awaitToken(1);
         verify(mailSender, after(300).times(1)).send(any(MimeMessage.class));
+        // Discordへの通知も登録済みの1件だけ
+        verify(discordNotificationService).sendPasswordResetNotification("resetuser", true);
+        verifyNoMoreInteractions(discordNotificationService);
+    }
+
+    @Test
+    @DisplayName("メール送信に失敗しても応答は変わらず、Discordに失敗を通知する")
+    void mailFailure_isReportedToDiscord() throws Exception {
+        doThrow(new MailSendException("down")).when(mailSender).send(any(MimeMessage.class));
+
+        requestReset(EMAIL).andExpect(status().isOk());
+
+        verify(discordNotificationService, timeout(5000)).sendPasswordResetNotification("resetuser", false);
     }
 
     @Test
@@ -211,5 +228,6 @@ class PasswordResetIntegrationTest {
         requestReset(EMAIL).andExpect(status().isOk());
 
         verify(mailSender, after(500).times(3)).send(any(MimeMessage.class));
+        verify(discordNotificationService, times(3)).sendPasswordResetNotification("resetuser", true);
     }
 }

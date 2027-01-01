@@ -50,6 +50,48 @@ class DiscordNotificationServiceTest {
         ReflectionTestUtils.setField(discordNotificationService, "notifyRequest", true);
         ReflectionTestUtils.setField(discordNotificationService, "notifyApproval", true);
         ReflectionTestUtils.setField(discordNotificationService, "notifyRejection", true);
+        ReflectionTestUtils.setField(discordNotificationService, "notifyPasswordReset", true);
+    }
+
+    @Nested
+    @DisplayName("sendPasswordResetNotification - パスワード再設定の申請通知")
+    class SendPasswordResetNotificationTests {
+
+        private String sentContent() {
+            @SuppressWarnings("unchecked")
+            ArgumentCaptor<HttpEntity<Map<String, String>>> captor = ArgumentCaptor.forClass(HttpEntity.class);
+            verify(restTemplate).postForEntity(eq(VALID_WEBHOOK_URL), captor.capture(), eq(String.class));
+            return captor.getValue().getBody().get("content");
+        }
+
+        @Test
+        @DisplayName("ユーザー名とメール送信の成功を通知する")
+        void shouldNotifyMailSent() {
+            discordNotificationService.sendPasswordResetNotification("testuser", true);
+
+            assertThat(sentContent()).contains("Password Reset Request", "testuser", "Mail: Sent");
+        }
+
+        @Test
+        @DisplayName("メール送信に失敗したことを通知する")
+        void shouldNotifyMailFailure() {
+            discordNotificationService.sendPasswordResetNotification("testuser", false);
+
+            assertThat(sentContent()).contains("testuser", "Mail: Failed to send");
+        }
+
+        @Test
+        @DisplayName("設定がOFF、またはWebhook URLが未設定なら通知しない")
+        void shouldSkipWhenDisabledOrNotConfigured() {
+            ReflectionTestUtils.setField(discordNotificationService, "notifyPasswordReset", false);
+            discordNotificationService.sendPasswordResetNotification("testuser", true);
+
+            ReflectionTestUtils.setField(discordNotificationService, "notifyPasswordReset", true);
+            ReflectionTestUtils.setField(discordNotificationService, "webhookUrl", "");
+            discordNotificationService.sendPasswordResetNotification("testuser", true);
+
+            verifyNoInteractions(restTemplate);
+        }
     }
 
     @Nested
