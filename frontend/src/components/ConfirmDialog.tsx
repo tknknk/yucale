@@ -139,7 +139,7 @@ export default function ConfirmDialog({
                   {title}
                 </h3>
                 <div className="mt-2">
-                  <p className="text-sm text-gray-800">{message}</p>
+                  <p className="text-left text-sm text-gray-800 break-phrase">{message}</p>
                 </div>
               </div>
             </div>

@@ -57,7 +57,7 @@ class ErrorBoundary extends Component<Props, State> {
             <h2 className="text-xl font-bold text-gray-800 mb-2">
               エラーが発生しました
             </h2>
-            <p className="text-gray-800 mb-6">
+            <p className="text-gray-800 mb-6 text-left break-phrase">
               予期しないエラーが発生しました。ページを再読み込みするか、再試行ボタンをクリックしてください。
             </p>
             <div className="flex justify-center gap-3">

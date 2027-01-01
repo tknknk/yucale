@@ -7,7 +7,7 @@ export default function NotFound() {
       <h3 className="text-2xl font-bold text-gray-800 mb-2">
         ページが見つかりません
       </h3>
-      <p className="text-gray-800 mb-8">
+      <p className="w-full max-w-md text-left text-gray-800 mb-8 break-phrase">
         お探しのページは存在しないか、移動した可能性があります。
       </p>
       <Link

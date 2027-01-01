@@ -92,7 +92,7 @@ export default function AdminPage() {
     return (
       <div className="text-center py-12">
         <h2 className="text-2xl font-bold text-gray-800 mb-4">アクセス拒否</h2>
-        <p className="text-gray-800">このページを表示する権限がありません。</p>
+        <p className="max-w-md mx-auto text-left text-gray-800 break-phrase">このページを表示する権限がありません。</p>
       </div>
     );
   }

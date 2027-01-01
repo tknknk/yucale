@@ -13,7 +13,7 @@ export default function AboutCTA() {
 
   return (
     <section className="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
-      <p className="text-gray-800 mb-4">ゆカレを始めましょう</p>
+      <p className="text-gray-800 mb-4 text-left">ゆカレを始めましょう</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link
           href="/register"

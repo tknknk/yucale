@@ -129,7 +129,7 @@ export default function HomePage() {
             <h2 className="text-2xl font-bold text-gray-800 mb-3">
               ゆカレへようこそ
             </h2>
-            <p className="text-gray-800 mb-6">
+            <p className="text-gray-800 mb-6 text-left break-phrase">
               {!isAuthenticated
                 ? 'すべての予定を表示するにはログインしてください。'
                 : 'すべての予定を表示するにはロールをリクエストしてください。'}
