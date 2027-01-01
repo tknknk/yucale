@@ -21,7 +21,7 @@ const subscribeHash = (onChange: () => void) => {
 const getHash = (): string | null => window.location.hash;
 const getServerHash = (): string | null => null;
 
-const linkClassName = 'text-primary-600 hover:text-primary-800 font-medium';
+const linkButtonClassName = 'block w-full btn btn-primary text-center';
 
 export default function ResetPasswordPage() {
   const { refreshUser } = useAuthContext();
@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
       return (
         <div role="status" className="text-sm text-gray-800 text-center space-y-4">
           <p>パスワードを変更しました。新しいパスワードでログインしてください。</p>
-          <Link href="/login" className={linkClassName}>
+          <Link href="/login" className={linkButtonClassName}>
             ログイン画面へ
           </Link>
         </div>
@@ -71,7 +71,7 @@ export default function ResetPasswordPage() {
       return (
         <div role="alert" className="text-sm text-gray-800 text-center space-y-4">
           <p>リンクが正しくありません。メールのリンクをもう一度開いてください。</p>
-          <Link href="/forgot-password" className={linkClassName}>
+          <Link href="/forgot-password" className={linkButtonClassName}>
             再設定メールを送り直す
           </Link>
         </div>

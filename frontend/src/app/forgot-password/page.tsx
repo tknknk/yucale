@@ -93,11 +93,9 @@ export default function ForgotPasswordPage() {
           </>
         )}
 
-        <p className="mt-6 text-center text-sm">
-          <Link href="/login" className="text-primary-600 hover:text-primary-800 font-medium">
-            ログイン画面に戻る
-          </Link>
-        </p>
+        <Link href="/login" className={`${sentTo ? 'mt-6' : 'mt-3'} block w-full btn btn-secondary text-center`}>
+          ログイン画面に戻る
+        </Link>
       </div>
     </div>
   );
