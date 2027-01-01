@@ -1,7 +1,8 @@
-# Node 20 は 2026-04 にメンテナンス期間を終えており、ベースイメージの
-# OSパッケージにも Node 本体にもセキュリティ修正が入らない (2026-10-21 の
-# 依存監査)。22 は 2027-04 まで Maintenance LTS。
-FROM node:22-alpine AS builder
+# EOL を過ぎた Node はベースイメージの OS パッケージにも Node 本体にも
+# セキュリティ修正が入らない (2026-10-21 の依存監査で 20 の EOL を見落としていた)。
+# 22 が 2027-04 で終了するため 26 (LTS, 2029-04 まで) に更新した (2027-01-01)。
+# 上げるときは Dockerfile.test と @types/node も揃えること。
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 # Build arguments for NEXT_PUBLIC_ environment variables
@@ -25,7 +26,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
