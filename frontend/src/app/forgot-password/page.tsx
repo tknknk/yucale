@@ -12,7 +12,7 @@ interface ForgotPasswordFormData {
 
 export default function ForgotPasswordPage() {
   const [error, setError] = useState<string | null>(null);
-  const [isSent, setIsSent] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -23,7 +23,7 @@ export default function ForgotPasswordPage() {
     try {
       setError(null);
       await requestPasswordReset(email);
-      setIsSent(true);
+      setSentTo(email);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'メールの送信を受け付けられませんでした');
     }
@@ -34,12 +34,14 @@ export default function ForgotPasswordPage() {
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-soft-lg p-8 border border-gray-100/50">
         <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">パスワードの再設定</h1>
 
-        {isSent ? (
+        {sentTo ? (
           <div role="status" className="space-y-3 text-sm text-gray-800">
-            <p>ご登録のメールアドレスであれば、再設定用のリンクをお送りします。</p>
-            <p>
-              リンクの有効期限は30分です。数分待っても届かない場合は、迷惑メールフォルダと、入力したメールアドレスをご確認ください。
+            {/* 登録の有無を推測されないよう、未登録のアドレスでも同じ表示にする */}
+            <p className="break-words">
+              <span className="font-medium">{sentTo}</span> にメールを送信しました。
             </p>
+            <p>メール内のリンクの有効期限は30分です。迷惑メールフォルダに入っている場合もありますので、ご確認ください。</p>
+            <p>メールが届かない場合、登録済みのメールアドレスが正しいかを管理者にお問い合わせください。</p>
           </div>
         ) : (
           <>

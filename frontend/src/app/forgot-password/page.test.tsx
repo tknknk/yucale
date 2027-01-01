@@ -16,13 +16,17 @@ const submit = async (email: string) => {
 describe('ForgotPasswordPage', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('送信後は、登録の有無を断定しない案内を表示する', async () => {
+  it('送信後は、宛先と届かない場合の案内を表示する', async () => {
     mockRequest.mockResolvedValue(undefined);
     render(<ForgotPasswordPage />);
 
     await submit('user@example.com');
 
-    expect(await screen.findByRole('status')).toHaveTextContent('ご登録のメールアドレスであれば');
+    const status = await screen.findByRole('status');
+    expect(status).toHaveTextContent('user@example.com にメールを送信しました');
+    expect(status).toHaveTextContent(
+      'メールが届かない場合、登録済みのメールアドレスが正しいかを管理者にお問い合わせください'
+    );
     expect(mockRequest).toHaveBeenCalledWith('user@example.com');
     expect(screen.queryByRole('button', { name: 'メールを送信' })).not.toBeInTheDocument();
   });
