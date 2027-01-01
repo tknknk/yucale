@@ -37,6 +37,11 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* 日本語を単語の途中ではなく文節で改行する（未対応ブラウザでは通常の改行になる） */
+  .break-phrase {
+    word-break: auto-phrase;
+  }
 }
 
 /* Custom scrollbar - Modern style */

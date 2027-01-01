@@ -35,18 +35,22 @@ export default function ForgotPasswordPage() {
         <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">パスワードの再設定</h1>
 
         {sentTo ? (
-          <div role="status" className="space-y-3 text-sm text-gray-800">
+          <div role="status" className="space-y-3 text-sm text-gray-800 break-phrase">
             {/* 登録の有無を推測されないよう、未登録のアドレスでも同じ表示にする */}
             <p className="break-words">
               <span className="font-medium">{sentTo}</span> にメールを送信しました。
             </p>
-            <p>メール内のリンクの有効期限は30分です。迷惑メールフォルダに入っている場合もありますので、ご確認ください。</p>
+            <p>
+              メール内のリンクの有効期限は30分です。<br />
+              迷惑メールフォルダに入っている場合もありますので、ご確認ください。
+            </p>
             <p>メールが届かない場合、登録済みのメールアドレスが正しいかを管理者にお問い合わせください。</p>
           </div>
         ) : (
           <>
-            <p className="text-sm text-gray-800 mb-4">
-              登録したメールアドレスを入力してください。再設定用のリンクをお送りします。
+            <p className="text-sm text-gray-800 mb-4 break-phrase">
+              登録したメールアドレスを入力してください。<br />
+              再設定用のリンクをお送りします。
             </p>
 
             {error && (

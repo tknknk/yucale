@@ -21,7 +21,7 @@ const subscribeHash = (onChange: () => void) => {
 const getHash = (): string | null => window.location.hash;
 const getServerHash = (): string | null => null;
 
-const linkButtonClassName = 'block w-full btn btn-primary text-center';
+const linkButtonClassName = 'mt-6 block w-full btn btn-primary text-center';
 
 export default function ResetPasswordPage() {
   const { refreshUser } = useAuthContext();
@@ -52,8 +52,11 @@ export default function ResetPasswordPage() {
   const renderContent = () => {
     if (isDone) {
       return (
-        <div role="status" className="text-sm text-gray-800 text-center space-y-4">
-          <p>パスワードを変更しました。新しいパスワードでログインしてください。</p>
+        <div role="status" className="text-sm text-gray-800 break-phrase">
+          <p>
+            パスワードを変更しました。<br />
+            新しいパスワードでログインしてください。
+          </p>
           <Link href="/login" className={linkButtonClassName}>
             ログイン画面へ
           </Link>
@@ -69,8 +72,11 @@ export default function ResetPasswordPage() {
     }
     if (token === '') {
       return (
-        <div role="alert" className="text-sm text-gray-800 text-center space-y-4">
-          <p>リンクが正しくありません。メールのリンクをもう一度開いてください。</p>
+        <div role="alert" className="text-sm text-gray-800 break-phrase">
+          <p>
+            リンクが正しくありません。<br />
+            メールのリンクをもう一度開いてください。
+          </p>
           <Link href="/forgot-password" className={linkButtonClassName}>
             再設定メールを送り直す
           </Link>
@@ -82,7 +88,7 @@ export default function ResetPasswordPage() {
         {error && (
           <div
             role="alert"
-            className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm"
+            className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/50 rounded-xl p-4 mb-6 text-red-700 text-sm shadow-sm break-phrase"
           >
             <p>{error}</p>
             <Link href="/forgot-password" className="underline font-medium">
@@ -156,7 +162,9 @@ export default function ResetPasswordPage() {
   return (
     <div className="max-w-md mx-auto animate-fade-in">
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-soft-lg p-8 border border-gray-100/50">
-        <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">新しいパスワードの設定</h1>
+        <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+          新しい<span className="inline-block">パスワードの設定</span>
+        </h1>
         {renderContent()}
       </div>
     </div>
